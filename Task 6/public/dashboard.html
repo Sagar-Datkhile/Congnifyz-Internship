@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="User dashboard">
+    <title>Dashboard - SecureDB</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
+</head>
+
+<body>
+    <header>
+        <div class="container">
+            <div class="header-content">
+                <div class="logo">SecureDB</div>
+                <div class="user-info">
+                    <div class="user-avatar" id="userAvatar"></div>
+                    <span id="userName"></span>
+                    <button class="btn btn-secondary" onclick="handleLogout()" style="padding: 0.5rem 1.5rem;">
+                        Logout
+                    </button>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <main class="dashboard">
+        <div class="container">
+            <div class="dashboard-header">
+                <h1>Dashboard</h1>
+            </div>
+
+            <div id="message"></div>
+
+            <!-- Form Submission Card -->
+            <div class="card">
+                <h3>Submit New Form Data</h3>
+                <form id="formDataForm">
+                    <div class="form-group">
+                        <label for="title">Title</label>
+                        <input type="text" id="title" name="title" class="form-control" placeholder="Enter form title"
+                            required maxlength="100">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="description">Description</label>
+                        <textarea id="description" name="description" class="form-control"
+                            placeholder="Enter form description" rows="4" required maxlength="500"
+                            style="resize: vertical;"></textarea>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">
+                        Submit Form
+                    </button>
+                </form>
+            </div>
+
+            <!-- Submitted Forms -->
+            <div class="card">
+                <h3>Your Submitted Forms</h3>
+                <div id="formsContainer">
+                    <div class="spinner"></div>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <script src="/js/dashboard.js"></script>
+</body>
+
+</html>

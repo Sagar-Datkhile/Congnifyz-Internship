@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Registration Form</title>
+    <link rel="stylesheet" href="/styles.css">
+</head>
+<body>
+
+<div class="card">
+    <h1>Registration Form</h1>
+
+    <form id="regForm" action="/submit" method="POST" onsubmit="return validateForm()">
+
+        <label>Name</label>
+        <input type="text" name="name" id="name">
+
+        <label>Email</label>
+        <input type="text" name="email" id="email">
+
+        <label>Age</label>
+        <input type="number" name="age" id="age">
+
+        <p id="errorBox"></p>
+
+        <button type="submit">Submit</button>
+    </form>
+</div>
+
+<script>
+function validateForm() {
+    const name = document.getElementById("name").value.trim();
+    const email = document.getElementById("email").value.trim();
+    const age = document.getElementById("age").value;
+    const errorBox = document.getElementById("errorBox");
+
+    let errors = [];
+
+    if (name.length < 3) errors.push("Name must be at least 3 characters.");
+    if (!email.includes("@")) errors.push("Email must be valid.");
+    if (age < 18) errors.push("Age must be 18 or above.");
+
+    if (errors.length > 0) {
+        errorBox.innerHTML = errors.join("<br>");
+        errorBox.style.display = "block";
+        return false;
+    }
+
+    return true;
+}
+</script>
+
+</body>
+</html>

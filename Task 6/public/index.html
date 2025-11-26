@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Secure database integration and user authentication system">
+  <title>Task 6 - Database & Authentication</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/css/style.css">
+</head>
+<body>
+  <header>
+    <div class="container">
+      <div class="header-content">
+        <div class="logo">SecureDB</div>
+        <nav>
+          <ul class="nav-links">
+            <li><a href="/">Home</a></li>
+            <li><a href="/login">Login</a></li>
+            <li><a href="/register">Register</a></li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container">
+        <div class="hero-content">
+          <h1>Secure Database Integration & User Authentication</h1>
+          <p>
+            Experience enterprise-grade security with our modern authentication system.
+            Store and retrieve your data securely with MongoDB integration and JWT-based authentication.
+          </p>
+          <div class="cta-buttons">
+            <a href="/register" class="btn btn-primary">Get Started</a>
+            <a href="/login" class="btn btn-secondary">Sign In</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="container" style="padding: 4rem 0;">
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2rem;">
+        <div class="card">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🔐</div>
+          <h3>Secure Authentication</h3>
+          <p style="color: var(--text-secondary);">
+            Industry-standard JWT authentication with bcrypt password hashing for maximum security.
+          </p>
+        </div>
+        
+        <div class="card">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">💾</div>
+          <h3>Database Integration</h3>
+          <p style="color: var(--text-secondary);">
+            Seamless MongoDB integration for efficient data storage and retrieval.
+          </p>
+        </div>
+        
+        <div class="card">
+          <div style="font-size: 2.5rem; margin-bottom: 1rem;">🛡️</div>
+          <h3>Protected Endpoints</h3>
+          <p style="color: var(--text-secondary);">
+            All API endpoints secured with authorization middleware and token validation.
+          </p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    // Redirect to dashboard if already logged in
+    if (localStorage.getItem('token')) {
+      window.location.href = '/dashboard';
+    }
+  </script>
+</body>
+</html>
